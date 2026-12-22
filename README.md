@@ -55,7 +55,3 @@ sha256sum -c CHECKSUMS.txt
 - 原项目以 **Apache License 2.0** 发布，Copyright 2026 Alexandru-Ionuț Chiuță (Alexio) <alexio@trom.tf>。
 - 本仓库保留 [`LICENSE`](LICENSE) 与 [`NOTICE`](NOTICE)；其中 `NOTICE` 末尾附有本非官方构建的修改说明。
 - 本构建为非官方简体中文本地化版本，与原作者无隶属或背书关系；原作者不为此构建提供支持。
-
-## 仓库内说明
-
-`release/` 目录保存的是安装包的 Base64 分片，作为仓库内归档；GitHub Actions 工作流会在这些分片就绪后校验 SHA-256，并自动把原始 APK 发布到 Releases。用户下载请直接使用 Releases 中的 `lustrum-0.9.1-zh.apk`。
