@@ -1,1 +1,37 @@
-PLACEHOLDER_WORKFLOW
+name: Publish APK release
+
+on:
+  push:
+    paths:
+      - 'release/READY'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Reassemble and verify APK
+        run: |
+          mkdir -p dist
+          cat release/lustrum-0.9.1-zh.apk.b64.part.* | base64 -d > dist/lustrum-0.9.1-zh.apk
+          cd dist
+          echo "548a0bb5c98a7d1199b8e5707f1132136f3160ab93881794d6ce12236a35f61d  lustrum-0.9.1-zh.apk" | sha256sum -c -
+
+      - name: Create or update release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v0.9.1-zh"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/lustrum-0.9.1-zh.apk --clobber
+          else
+            gh release create "$TAG" dist/lustrum-0.9.1-zh.apk \
+              --title "LUSTRUM 0.9.1 简体中文版（非官方）" \
+              --notes-file RELEASE_NOTES.md \
+              --target "$GITHUB_SHA"
+          fi
